@@ -252,9 +252,10 @@
             ```bash
             rustup component add rust-analyzer
             ```
-
-### Setup Virt-Manager
-
+-->
+### Setup Virt-Manager 
+* Visit [this](https://docs.fedoraproject.org/en-US/quick-docs/virtualization-getting-started/) link for more info.
+<!--
 * Install virt-manager + dependencies
 
     ```bash
