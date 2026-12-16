@@ -221,7 +221,8 @@
         rustup component add rust-analyzer
         ```
 
-### To install Java refer to [fedora docs](https://docs.fedoraproject.org/en-US/quick-docs/installing-java/)
+### Install Java
+* refer to [fedora docs](https://docs.fedoraproject.org/en-US/quick-docs/installing-java/) for more info.
 
 <!---### Emacs stuff
 
