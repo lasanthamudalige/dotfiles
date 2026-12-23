@@ -79,9 +79,9 @@
 
             * Install dependency for obsidian
 
-            ```bash
-            sudo dnf install fuse fuse-libs -y
-            ```
+                ```bash
+                 sudo dnf install fuse fuse-libs -y
+                 ```
 
     <!-- * Remove preinstalled apps
       
