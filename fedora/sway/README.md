@@ -56,6 +56,12 @@
         [Intellij IDEA](https://www.jetbrains.com/help/idea/installation-guide.html#standalone_linux)
         [LocalSend](https://localsend.org/download)
 
+        * Install packages with:
+        
+            ```bash
+            sudo dnf install ./package_name
+            ```
+
     * Install AppImages:
       [Obsidian](https://obsidian.md/download)
   
