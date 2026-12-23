@@ -46,7 +46,7 @@
 4. Install basic set of applications
 
     ```bash
-    sudo dnf install zsh vim neovim kitty ranger jetbrains-mono-fonts-all.noarch thunderbird vlc transmission-gtk gimp obs-studio clangd npm nodejs htop btop gnome-disk-utility chromium -y
+    sudo dnf install zsh vim neovim kitty ranger mutool jetbrains-mono-fonts-all.noarch thunderbird vlc transmission-gtk gimp obs-studio clangd npm nodejs htop btop gnome-disk-utility chromium -y
     ```
 
     * Download RPM packages from:
