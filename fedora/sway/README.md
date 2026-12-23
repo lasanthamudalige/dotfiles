@@ -77,6 +77,12 @@
           flatpak install flathub it.mijorus.gearlever
           ```
 
+            * Install dependency for obsidian
+
+            ```bash
+            sudo dnf install fuse fuse-libs -y
+            ```
+
     <!-- * Remove preinstalled apps
       
       ```bash
