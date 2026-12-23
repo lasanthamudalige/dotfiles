@@ -54,10 +54,10 @@
         [Zoom](https://zoom.us/download?os=linux)
         [VSCodium](https://github.com/VSCodium/vscodium/releases)
         [Intellij IDEA](https://www.jetbrains.com/help/idea/installation-guide.html#standalone_linux)
+        [LocalSend](https://localsend.org/download)
 
     * Install AppImages:
       [Obsidian](https://obsidian.md/download)
-      [LocalSend](https://localsend.org/download)
 
         * Install [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever)
 
