@@ -35,7 +35,7 @@
     fc-cache -fv
     ```-->
 
-3. Change DNF config file (Add under the [main] section)
+3. Change DNF config file (Add under the [main] section in /etc/dnf/dnf.conf)
    ```bash
    max_parallel_downloads=2
    fastestmirror=True
