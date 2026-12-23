@@ -58,11 +58,17 @@
 
     * Install AppImages:
       [Obsidian](https://obsidian.md/download)
+  
+        * Install flatpaks
+     
+          ```bash
+          flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          ```
 
         * Install [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever)
 
           ```bash
-          flatpak install it.mijorus.gearlever
+          flatpak install flathub it.mijorus.gearlever
           ```
 
     <!-- * Remove preinstalled apps
