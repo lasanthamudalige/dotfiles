@@ -113,7 +113,7 @@ button:hover {
 }
 
 #clock {
-    background-color: #64727D;
+    background-color: #000000;
 }
 
 #battery {
@@ -149,18 +149,18 @@ button:hover {
 }
 
 #power-profiles-daemon.performance {
-    background-color: #f53c3c;
+    background-color: #000000;
     color: #ffffff;
 }
 
 #power-profiles-daemon.balanced {
-    background-color: #2980b9;
+    background-color: #000000;
     color: #ffffff;
 }
 
 #power-profiles-daemon.power-saver {
-    background-color: #2ecc71;
-    color: #000000;
+    background-color: #000000;
+    color: #ffffff;
 }
 
 label:focus {
@@ -168,16 +168,16 @@ label:focus {
 }
 
 #cpu {
-    background-color: #2ecc71;
-    color: #000000;
+    background-color: #000000;
+    color: #ffffff;
 }
 
 #memory {
-    background-color: #9b59b6;
+    background-color: #000000;
 }
 
 #disk {
-    background-color: #964B00;
+    background-color: #000000;
 }
 
 #backlight {
@@ -185,7 +185,7 @@ label:focus {
 }
 
 #network {
-    background-color: #2980b9;
+    background-color: #000000;
 }
 
 #network.disconnected {
@@ -193,8 +193,8 @@ label:focus {
 }
 
 #pulseaudio {
-    background-color: #f1c40f;
-    color: #000000;
+    background-color: #000000;
+    color: #ffffff;
 }
 
 #pulseaudio.muted {
@@ -226,7 +226,7 @@ label:focus {
 }
 
 #temperature {
-    background-color: #f0932b;
+    background-color: #000000;
 }
 
 #temperature.critical {
@@ -234,7 +234,7 @@ label:focus {
 }
 
 #tray {
-    background-color: #2980b9;
+    background-color: #000000;
 }
 
 #tray > .passive {
@@ -247,7 +247,7 @@ label:focus {
 }
 
 #idle_inhibitor {
-    background-color: #2d3436;
+    background-color: #000000;
 }
 
 #idle_inhibitor.activated {
