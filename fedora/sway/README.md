@@ -165,7 +165,7 @@
   * Install dependencies
 
     ```bash
-    sudo dnf install kernel-devel pam-devel libxcb-devel zig xorg-x11-xauth xorg-x11-server brightnessctl
+    sudo dnf install kernel-devel pam-devel libxcb-devel zig xorg-x11-xauth xorg-x11-server brightnessctl -y
     ```
 
   * Disable sddm login manager
