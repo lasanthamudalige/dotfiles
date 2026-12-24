@@ -46,7 +46,7 @@
 4. Install basic set of applications
 
     ```bash
-    sudo dnf install zsh vim neovim kitty ranger mutool jetbrains-mono-fonts-all.noarch thunderbird vlc transmission-gtk gimp obs-studio clangd npm nodejs htop btop gnome-disk-utility chromium -y
+    sudo dnf install zsh vim neovim kitty ranger mutool jetbrains-mono-fonts-all.noarch thunderbird mousepad vlc transmission-gtk gimp obs-studio clangd npm nodejs htop btop gnome-disk-utility chromium -y
     ```
 
     * Download RPM packages from:
@@ -84,7 +84,7 @@
                  ```
 
     <!-- * Remove preinstalled apps
-      
+
       ```bash
       sudo dnf remove kmail kdeconnectd kamoso dragon qrca kmines kpat kmahjongg kaddressbook korganizer neochat krfb krdc kolourpaint akregator
       ``` -->
@@ -159,6 +159,26 @@
         zsh-syntax-highlighting 
         )
         ```
+
+  * Change login manager to Ly
+
+    * Install dependencies
+
+     ```bash
+     sudo dnf install kernel-devel pam-devel libxcb-devel zig xorg-x11-xauth xorg-x11-server brightnessctl
+     ```
+
+    * Disable sddm login manager
+
+     ```bash
+     sudo sudo systemctl disable sddm.service
+     ```
+
+    * Enable sddm login manager
+
+     ```bash
+     sudo systemctl enable ly@tty2.service
+     ```
 
 ### Setting programming stuff
   
@@ -238,6 +258,34 @@
         ```bash
         rustup component add rust-analyzer
         ```
+
+### Setup Intellij
+
+* Extract tarball
+
+ ```bash
+ sudo tar -xzf idea-*.tar.gz -C /opt
+ ```
+
+* Execute the ./bin/idea.sh script from the extracted directory to run IntelliJ IDEA.
+
+* Create jetbrains-idea.desktop in .local/share/applications 
+
+* Add the following to it (change the version accordingly)
+
+ ```bash
+ [Desktop Entry]
+ Version=1.0
+ Type=Application
+ Name=IntelliJ IDEA
+ Icon=/opt/idea-IU-263.9005.84/bin/idea.svg
+ Exec="/opt/idea-IU-263.9005.84/bin/idea" %f
+ Comment=The Leading IDE for Professional Development in Java and Kotlin
+ Categories=Development;IDE;
+ Terminal=false
+ StartupWMClass=jetbrains-idea
+ StartupNotify=true
+ ```
 
 ### Install Java
 * refer to [fedora docs](https://docs.fedoraproject.org/en-US/quick-docs/installing-java/) for more info.
