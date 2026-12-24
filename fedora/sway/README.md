@@ -164,9 +164,9 @@
 
   * Install dependencies
 
-  ```bash
-  sudo dnf install kernel-devel pam-devel libxcb-devel zig xorg-x11-xauth xorg-x11-server brightnessctl
-  ```
+    ```bash
+    sudo dnf install kernel-devel pam-devel libxcb-devel zig xorg-x11-xauth xorg-x11-server brightnessctl
+    ```
 
   * Disable sddm login manager
 
@@ -176,9 +176,9 @@
 
   * Enable sddm login manager
 
-   ```bash
-   sudo systemctl enable ly@tty2.service
-   ```
+    ```bash
+    sudo systemctl enable ly@tty2.service
+    ```
 
 ### Setting programming stuff
   
