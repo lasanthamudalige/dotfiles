@@ -271,7 +271,7 @@
 
 * Create jetbrains-idea.desktop in .local/share/applications 
 
-* Add the following to it (change the version accordingly)
+* Add the following to it (change the version number accordingly)
 
   ```bash
   [Desktop Entry]
