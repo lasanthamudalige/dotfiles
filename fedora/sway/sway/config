@@ -90,7 +90,23 @@ output * bg /home/lasantha/Pictures/wallpapers/mint-backgrounds/linuxmint-tara/w
     bindsym $mod+Shift+c reload
 
     # Exit sway (logs you out of your Wayland session)
-    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+    #bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+
+	# Menu to lock, logut, suspen, reboot, shotdown and to boot to bios
+    set $mode_system System: (l) lock, (e) logout, (s) suspend, (r) reboot, (S) shutdown, (R) UEFI
+    mode "$mode_system" {
+	    bindsym l exec swaylock -f -c 808080, mode "default"
+	    bindsym e exit
+	    bindsym s exec --no-startup-id systemctl suspend, mode "default"
+	    bindsym r exec --no-startup-id systemctl reboot, mode "default"
+	    bindsym Shift+s exec --no-startup-id systemctl poweroff -i, mode "default"
+	    bindsym Shift+r exec --no-startup-id systemctl reboot --firmware-setup, mode "default"
+
+    # return to default mode
+	    bindsym Return mode "default"
+	    bindsym Escape mode "default"
+    }
+    bindsym $mod+Shift+e mode "$mode_system"
 #
 # Moving around:
 #
