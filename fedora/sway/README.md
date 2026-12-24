@@ -160,25 +160,25 @@
         )
         ```
 
-  * Change login manager to Ly
+### Change login manager to Ly
 
-    * Install dependencies
+  * Install dependencies
 
-     ```bash
-     sudo dnf install kernel-devel pam-devel libxcb-devel zig xorg-x11-xauth xorg-x11-server brightnessctl
-     ```
+  ```bash
+  sudo dnf install kernel-devel pam-devel libxcb-devel zig xorg-x11-xauth xorg-x11-server brightnessctl
+  ```
 
-    * Disable sddm login manager
+  * Disable sddm login manager
 
-     ```bash
-     sudo sudo systemctl disable sddm.service
-     ```
+    ```bash
+    sudo sudo systemctl disable sddm.service
+    ```
 
-    * Enable sddm login manager
+  * Enable sddm login manager
 
-     ```bash
-     sudo systemctl enable ly@tty2.service
-     ```
+   ```bash
+   sudo systemctl enable ly@tty2.service
+   ```
 
 ### Setting programming stuff
   
@@ -263,9 +263,9 @@
 
 * Extract tarball
 
- ```bash
- sudo tar -xzf idea-*.tar.gz -C /opt
- ```
+  ```bash
+  sudo tar -xzf idea-*.tar.gz -C /opt
+  ```
 
 * Execute the ./bin/idea.sh script from the extracted directory to run IntelliJ IDEA.
 
@@ -273,19 +273,19 @@
 
 * Add the following to it (change the version accordingly)
 
- ```bash
- [Desktop Entry]
- Version=1.0
- Type=Application
- Name=IntelliJ IDEA
- Icon=/opt/idea-IU-263.9005.84/bin/idea.svg
- Exec="/opt/idea-IU-263.9005.84/bin/idea" %f
- Comment=The Leading IDE for Professional Development in Java and Kotlin
- Categories=Development;IDE;
- Terminal=false
- StartupWMClass=jetbrains-idea
- StartupNotify=true
- ```
+  ```bash
+  [Desktop Entry]
+  Version=1.0
+  Type=Application
+  Name=IntelliJ IDEA
+  Icon=/opt/idea-IU-263.9005.84/bin/idea.svg
+  Exec="/opt/idea-IU-263.9005.84/bin/idea" %f
+  Comment=The Leading IDE for Professional Development in Java and Kotlin
+  Categories=Development;IDE;
+  Terminal=false
+  StartupWMClass=jetbrains-idea
+  StartupNotify=true
+  ```
 
 ### Install Java
 * refer to [fedora docs](https://docs.fedoraproject.org/en-US/quick-docs/installing-java/) for more info.
