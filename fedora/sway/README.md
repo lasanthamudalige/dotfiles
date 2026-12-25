@@ -35,7 +35,8 @@
     fc-cache -fv
     ```-->
 
-3. Change DNF config file (Add under the [main] section in /etc/dnf/dnf.conf)
+1. Change DNF config file (Add under the [main] section in /etc/dnf/dnf.conf)
+
    ```bash
    max_parallel_downloads=2
    fastestmirror=True
@@ -43,7 +44,7 @@
    keepcache=True
    ```
 
-4. Install basic set of applications
+2. Install basic set of applications
 
     ```bash
     sudo dnf install zsh vim neovim kitty ranger mutool jetbrains-mono-fonts-all.noarch thunderbird mousepad vlc transmission-gtk gimp obs-studio clangd npm nodejs htop btop gnome-disk-utility chromium -y
@@ -57,7 +58,7 @@
         [LocalSend](https://localsend.org/download)
 
         * Install packages with:
-        
+
             ```bash
             sudo dnf install ./package_name
             ```
@@ -66,7 +67,7 @@
       [Obsidian](https://obsidian.md/download)
   
         * Install flatpaks
-     
+
           ```bash
           flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           ```
@@ -105,13 +106,13 @@
   sudo dnf install zsh -y
   ```
 
-    * List available shells
+  * List available shells
 
       ```bash
       chsh -l
       ```
 
-    * Change default shell to zsh
+  * Change default shell to zsh
 
       ```bash
       chsh -s /usr/bin/zsh # And log back in
@@ -162,19 +163,19 @@
 
 ### Change login manager to Ly
 
-  * Install dependencies
+* Install dependencies
 
     ```bash
     sudo dnf install kernel-devel pam-devel libxcb-devel zig xorg-x11-xauth xorg-x11-server brightnessctl -y
     ```
 
-  * Disable sddm login manager
+* Disable sddm login manager
 
     ```bash
     sudo sudo systemctl disable sddm.service
     ```
 
-  * Enable sddm login manager
+* Enable sddm login manager
 
     ```bash
     sudo systemctl enable ly@tty2.service
@@ -237,23 +238,23 @@
 
 * Copy neovim config file to $HOME/.config/
 
-    * Install Lua and Go
+  * Install Lua and Go
 
-        ```bash
-        sudo dnf install fd lua luarocks golang cascadia-mono-nf-fonts.noarch -y
-        ```
+      ```bash
+      sudo dnf install fd lua luarocks golang cascadia-mono-nf-fonts.noarch -y
+      ```
 
-    * **Make sure to install nodejs using NVM before trying following commands**
+  * **Make sure to install nodejs using NVM before trying following commands**
 
-    * Install tree-sitter CLI and markdown lint CLI
+  * Install tree-sitter CLI and markdown lint CLI
 
-        ```bash
-        npm install -g tree-sitter-cli markdownlint-cli
-        ```
+      ```bash
+      npm install -g tree-sitter-cli markdownlint-cli
+      ```
 
-    * Install rust using this [link](https://rust-lang.org/tools/install/)
+  * Install rust using this [script](https://rust-lang.org/tools/install/)
 
-      * Install rust analyzer using rustup [more information](https://rust-analyzer.github.io/book/rust_analyzer_binary.html)
+    * Install rust analyzer using rustup [more information](https://rust-analyzer.github.io/book/rust_analyzer_binary.html)
 
         ```bash
         rustup component add rust-analyzer
@@ -269,7 +270,7 @@
 
 * Execute the ./bin/idea.sh script from the extracted directory to run IntelliJ IDEA.
 
-* Create jetbrains-idea.desktop in .local/share/applications 
+* Create jetbrains-idea.desktop in .local/share/applications
 
 * Add the following to it (change the version number accordingly)
 
@@ -288,7 +289,135 @@
   ```
 
 ### Install Java
+
 * refer to [fedora docs](https://docs.fedoraproject.org/en-US/quick-docs/installing-java/) for more info.
+
+### Setup Ollama
+
+* Install ollama
+
+  ```bash
+  sudo dnf install ollama
+  ```
+
+* Enable ollama
+
+  ```bash
+  sudo systemctl enable --now ollama
+  ```
+
+  * To check status
+
+    ```bash
+    systemctl status ollama
+    ```
+
+  * To check ollama version
+
+    ```bash
+    ollama --version
+    ```
+
+* Install vulken tools
+
+  ```bash
+  sudo dnf install vulkan-tools mesa-vulkan-drivers
+  ```
+
+  * Enable vulken
+
+    ```bash
+    sudo systemctl edit ollama
+    ```
+
+  * To enable vulkan
+
+    ```bash
+    [Service]
+    Environment="OLLAMA_VULKAN=1"
+    ```
+
+  * Restart and ollama with vulekn using:
+
+    ```bash
+    sudo systemctl daemon-reload
+    sudo systemctl restart ollama
+    ```
+
+* To install a model
+
+  ```bash
+  ollama pull qwen3:1.7b
+  ```
+
+  ```bash
+  ollama pull qwen3:4b
+  ```
+
+  ```bash
+  ollama pull qwen2.5-coder:7b
+  ```
+
+  ```bash
+  ollama pull qwen2.5-coder:3b 
+  ```
+
+* Install open-webui
+
+  ```bash
+  sudo dnf install podman openssl
+  ```
+
+  * To verify the install
+
+    ```bash
+    podman --version
+    ```
+
+* To generate a secret key
+
+  ```bash
+  openssl rand -hex 32
+  ```
+
+* To start open-webui
+
+  ```bash
+  podman run -d \
+    --name open-webui \
+    --network=host \
+    -v open-webui:/app/backend/data \
+    -e OLLAMA_BASE_URL=http://127.0.0.1:11434 \
+    -e WEBUI_SECRET_KEY="PASTE_YOUR_SECRET_HERE" \
+    --restart=unless-stopped \
+    ghcr.io/open-webui/open-webui:main
+  ```
+
+* Wait for everything to download
+
+* Open AI interface using <http://localhost:8080>
+
+* Useful management commands
+  * Check container - podman ps
+  * View logs - podman logs open-webui
+  * Stop - podman stop open-webui
+  * Start - podman start open-webui
+  * Restart - podman restart open-webui
+  * Update - podman pull ghcr.io/open-webui/open-webui:main
+
+* To view startup logs:
+
+  ```bash
+  podman logs --tail 50 open-webui
+  ```
+
+* To list all the models
+
+  ```bash
+  ollama list
+  ```
+
+* Check ollama [docs](https://docs.ollama.com/) for more information.
 
 <!---### Emacs stuff
 
@@ -320,7 +449,8 @@
             rustup component add rust-analyzer
             ```
 -->
-### Setup Virt-Manager 
+### Setup Virt-Manager
+
 * Visit [this](https://docs.fedoraproject.org/en-US/quick-docs/virtualization-getting-started/) link for more info.
 <!--
 * Install virt-manager + dependencies
